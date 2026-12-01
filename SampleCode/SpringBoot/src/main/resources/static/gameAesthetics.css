@@ -338,6 +338,51 @@ p,
     position: sticky;
 }
 
+
+/* achievements page */
+
+/* displays the achievements in a row */
+.achievements-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 2px;
+}
+
+/* creates a border around the achievements */
+.achievements-border {
+    border: 1px black;
+    border-radius: 10px;
+    border-style: solid;
+    padding: 10px;
+    display: inline-block;
+}
+
+/* fills in achievement if completed */
+.fulfilled {
+    background-color: gray;
+}
+
+/* stops dinosaurs from being selected before
+being unlocked */
+.locked {
+    cursor: not-allowed;
+    pointer-events: none;
+    background-color: lightgray;
+    border: red;
+    border-radius: 10px;
+    border-style:dashed;
+}
+
+/* achievement descriptiion styling */
+.achievement-desc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: -15px;
+}
+
 /* --------------- */
 /* game over button*/
 /* --------------- */
@@ -355,8 +400,9 @@ p,
     z-index: 1;
 }
 
-
-/*Leaderboard */
+/* ----------- */
+/* Leaderboard */
+/* ----------- */
 
 /*high score popup*/
 .hs-popup {

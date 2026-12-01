@@ -72,3 +72,14 @@ closeCharacter.addEventListener("click", () => {characterPopup.classList.remove(
 stegButton.addEventListener("click", () => {stegButton.classList.add("select-dino"); brachButton.classList.remove("select-dino")});
 brachButton.addEventListener("click", () => {brachButton.classList.add("select-dino"); stegButton.classList.remove("select-dino")})
 
+
+/* achievements */
+const achievementsButton = document.getElementById("achievements");
+const achievementsPopup = document.getElementById("achievements-popup");
+const achievementsBack = document.getElementById("achievements-back");
+const closeAchievements = document.getElementById("close-achievements");
+
+/* open and close achievements page */
+achievementsButton.addEventListener("click", () => {achievementsPopup.classList.add("open-popup");});
+achievementsBack.addEventListener("click", () => {achievementsPopup.classList.remove("open-popup");});
+closeAchievements.addEventListener("click", () => {achievementsPopup.classList.remove("open-popup"), settingsPopup.classList.remove("open-popup");})

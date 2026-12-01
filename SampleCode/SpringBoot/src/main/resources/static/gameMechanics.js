@@ -293,6 +293,22 @@ function update(){
         context.fillStyle = "black";
         context.fillText(score, boardWidth - 80, 30);
 
+        //score achievements
+        //change score to highscore when database integrated?
+        //500
+        if (score === 500) {
+            document.getElementById("500").classList.add("fulfilled");
+            document.getElementById("brach").classList.remove("locked");
+        }
+        //1500
+        if (score === 1500) {
+            document.getElementById("1500").classList.add("fulfilled");
+        }
+        //3000
+        if (score === 3000) {
+            document.getElementById("3000").classList.add("fulfilled");
+        }
+
         //dino gravity ONLY when not ducking
         if (!ducking) {
             velocityY += gravity;
