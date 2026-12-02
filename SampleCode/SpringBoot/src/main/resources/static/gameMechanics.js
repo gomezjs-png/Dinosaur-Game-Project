@@ -5,6 +5,8 @@ This JavaScript document will hold most of the game mechanics for our game i.e. 
 obstacle mechanics, etc.
 */
 
+let scoreSaved = false;
+
 // set board dimensions
 let board;
 let boardWidth = 750;
@@ -192,6 +194,7 @@ window.onload = function () {
     document.getElementById("restart").addEventListener("click", function(){
         //set all game variables and arrays to 0
         gameOver = false;
+        scoreSaved = false;
         score = 0;
         dino.y = dinoY;
         velocityY = 0;
@@ -224,6 +227,19 @@ function update(){
 
     //if game over is true draw the dead dino, score, and obstacles on the final frame
     if(gameOver){
+
+        if (!scoreSaved) {
+            scoreSaved = true;
+
+            // Prompt player for name
+            let playerName = prompt("Game Over! Enter your name for the leaderboard:") || "Anonymous";
+            let finalTime = score;
+
+            // Call the submitScore function defined in UserControl.js
+            if (typeof submitScore === 'function') {
+                submitScore(playerName, score, finalTime);
+            }
+        }
 
         //clear board and draw dinoDead
 
@@ -472,7 +488,7 @@ function placeObstacle() {
         }
 
         if (obstacleArray.length > 5) {
-            obstacleArray.shift(); //removes first cactus from array
+            obstacleArray.shift(); //removes first obstacle from array
         }
 
         obstacle.y = cactusY;

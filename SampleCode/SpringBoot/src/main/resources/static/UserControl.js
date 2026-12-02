@@ -39,7 +39,90 @@ const hsPopup = document.getElementById("hs-popup");
 const backHs = document.getElementById("back-hs");
 const closeHs = document.getElementById("close-hs");
 
-hsButton.addEventListener("click", () => {hsPopup.classList.add("open-hs-popup");});
+//load leaderboard
+async function loadLeaderboard() {
+    const lbBody = document.getElementById("lb-body");
+
+    //set a try block to catch errors for network requests
+    try {
+        // Fetch data from ScoreController GET endpoint
+        const response = await fetch('http://localhost:8080/api/scores'); //sends http get request and waits for response
+
+        if (!response.ok) {//checks if HTTP response shows an error
+            throw new Error('Failed to fetch leaderboard data');
+        }
+
+        const scores = await response.json(); //parse through the http response body as json into a scores array
+
+        // Clear any old rows in the table
+        lbBody.innerHTML = '';
+
+        // If no scores exist yet in the database, tell user there are no high scores
+        if (scores.length === 0) {
+            lbBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No high scores yet!</td></tr>`;
+            return;
+        }
+
+        // Loop through each score object and create table rows dynamically
+        scores.forEach((score, index) => {
+            const row = document.createElement('tr'); //create a new table row for each score
+            row.innerHTML = `
+                <td>${index + 1}</td> //displays rank based on index position
+                <td>${escapeHtml(score.player)}</td>  //displays username
+                <td>${score.distance}</td>       //displays distance score
+                <td>${escapeHtml(score.time || "00:00")}</td>          //displays recorded time or defaults to 00:00
+            `;
+            lbBody.appendChild(row); //adds row into leaderboard
+        });
+
+    } catch (error) { //catches errors
+        console.error('Error loading leaderboard:', error);
+        lbBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Failed to load scores</td></tr>`;
+    }
+}
+
+//function to inject score
+async function submitScore(player, distance, time) {
+
+    //create object containing score data
+    const scoreData = {
+        player: player,
+        distance: distance,
+        time: time
+    };
+
+    try {
+        //send POST request to controller endpoint
+        const response = await fetch('http://localhost:8080/api/scores', {
+            method: 'POST',                 //sending data to be saved and specifies method as POST
+            headers: { //defines headers for the request
+                'Content-Type': 'application/json'  //tells backend that request body is json format
+            },
+            body: JSON.stringify(scoreData)  //converts java object into json string text
+        });
+
+        //check if server responded with an error status
+        if (!response.ok) {
+            throw new Error('Failed to save score to database'); //throws error if score cant be saved
+        }
+
+        //parses the JSON response returned from spring boot application
+        const savedScore = await response.json();
+        console.log('Score saved successfully:', savedScore); //logs a success message
+
+        //redraw leaderboard with new score on it
+        if (typeof loadLeaderboard === 'function') { // checks if the loadLeaderboard function is defined in the current context
+            loadLeaderboard(); // calls loadLeaderboard to immediately update the displayed UI rankings
+        }
+
+    } catch (error) {
+        //log any network failures or server crashes
+        console.error('Error saving score:', error);
+    }
+}
+
+
+hsButton.addEventListener("click", () => {hsPopup.classList.add("open-hs-popup"); loadLeaderboard();});
 backHs.addEventListener("click", ()=> {hsPopup.classList.remove("open-hs-popup");});
 closeHs.addEventListener("click", ()=> {hsPopup.classList.remove("open-hs-popup"), settingsPopup.classList.remove("open-popup");});
 
