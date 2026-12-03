@@ -64,7 +64,7 @@ public class AuthController{
 
     //Will run once recieves a username or email plus a password
     @PostMapping("/login")
-    public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest req) {
+    public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest req, jakarta.servlet.http.HttpServletRequest request) {
         //if any response is blank will reject the request
         if (req.identifier() == null || req.identifier().isBlank() || req.password() == null) {
             return error(HttpStatus.BAD_REQUEST, "Enter your username or email and your password.");
@@ -80,6 +80,9 @@ public class AuthController{
         if (user.isEmpty() || !encoder.matches(req.password(), user.get().getPasswordHash())) {
             return error(HttpStatus.UNAUTHORIZED, "Invalid username/email or password.");
         }
+        request.getSession(true);
+        request.changeSessionId();
+        request.getSession().setAttribute("userId", user.get().getId());
 
         return ResponseEntity.ok(Map.of(
                 "message", "Welcome back, " + user.get().getUsername() + "!",
