@@ -228,6 +228,31 @@ const bgButton = document.getElementById("background");
 const bgPopup = document.getElementById("bg-popup");
 const backBg = document.getElementById("back-bg")
 const closeBg = document.getElementById("close-bg")
+const nightModeBtn = document.getElementById("night-mode");
+
+//switches night mode on/off and saves the state for current play
+function setNightMode(enabled) {
+    //add or remove the night-mode class based on whether it's enabled
+    document.body.classList.toggle("night-mode", enabled);
+
+    //update toggle button text so user can see current state
+    if (nightModeBtn) {
+        nightModeBtn.textContent = enabled ? "Night Mode: ON" : "Night Mode: OFF";
+    }
+
+    //save the preference is sessionStorage soeven if you reload, preference doesn't change
+    sessionStorage.setItem("dinoNightMode", enabled ? "true" : "false");
+}
+
+if (nightModeBtn) {
+    const savedNightMode = sessionStorage.getItem("dinoNightMode") === "true";
+    setNightMode(savedNightMode);
+
+    nightModeBtn.addEventListener("click", () => {
+        const isEnabled = !document.body.classList.contains("night-mode");
+        setNightMode(isEnabled);
+    });
+}
 
 bgButton.addEventListener("click",() => {bgPopup.classList.add("open-bg-popup");});
 backBg.addEventListener("click", () => {bgPopup.classList.remove("open-bg-popup");});

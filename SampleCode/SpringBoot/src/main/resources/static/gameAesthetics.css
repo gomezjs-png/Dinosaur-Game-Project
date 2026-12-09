@@ -504,3 +504,51 @@ the button in the middle of the canvas */
     width: 120px;
     height: auto;
 }
+
+
+/* NIGHT MODE */
+
+/*darken maind page, and switch text to white*/
+body.night-mode {
+    background-color: #181818;
+    color: #f5f5f5;
+}
+
+/*darken game board and adjust borders and ground*/
+body.night-mode #board {
+    background-color: #2b2b2b;
+    border-color: #888;
+    border-bottom-color: #555;
+}
+
+/*style action buttons and background option buttons for dark mode*/
+body.night-mode .btn,
+body.night-mode #restart,
+body.night-mode .bg-popup .options {
+    background-color: #333;
+    color: #f5f5f5;
+    border-color: #888;
+}
+
+/*darken popups*/
+body.night-mode .bg-popup,
+body.night-mode .settings-popup,
+body.night-mode .popup {
+    background-color: #222;
+    color: #f5f5f5;
+    outline-color: #888;
+}
+
+/*make buttons and controls light so we can read*/
+body.night-mode .bg-popup h1,
+body.night-mode .settings-popup h1,
+body.night-mode .popup h2,
+body.night-mode .popup label,
+body.night-mode .bg-popup .back,
+body.night-mode .bg-popup .close,
+body.night-mode .settings-popup .close,
+body.night-mode .back-button,
+body.night-mode .popup .close,
+body.night-mode .popup .btn2 {
+    color: #f5f5f5;
+}

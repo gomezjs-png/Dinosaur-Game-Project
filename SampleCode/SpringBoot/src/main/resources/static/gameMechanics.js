@@ -100,6 +100,12 @@ steg.addEventListener("click", () => {
     dinoChoice = 1;
 });
 
+//both game loop and gameOver use same coloring
+function getCanvasTextColor(){
+    return document.body.classList.contains("night-mode") ? "white" : "black";
+}
+
+
 // load everything once opened
 window.onload = function () {
     board = document.getElementById("board");
@@ -188,7 +194,7 @@ window.onload = function () {
         //if clicked change boolean
         soundOn = !soundOn;
         //change text if boolean is changed
-        this.textContent = soundOn ? "Music: ON" : "Music: OFF";
+        this.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
     });
 
     document.getElementById("restart").addEventListener("click", function(){
@@ -248,7 +254,7 @@ function update(){
 
         //redraw score
         context.font = "20px Courier";
-        context.fillStyle = "black";
+        context.fillStyle = getCanvasTextColor();
         context.fillText(score, boardWidth - 80, 30);
 
         //redraw every obstacle frozen in place
@@ -281,7 +287,7 @@ function update(){
 
         //display GameOVer text
         context.font = "30px Courier";
-        context.fillStyle = "black";
+        context.fillStyle = getCanvasTextColor();
         context.textAlign = "center";
         context.fillText("GAME OVER", boardWidth / 2, boardHeight /2);
 
@@ -306,7 +312,7 @@ function update(){
             score++;
         }
         context.font = "20px Courier";
-        context.fillStyle = "black";
+        context.fillStyle = getCanvasTextColor();
         context.fillText(score, boardWidth - 80, 30);
 
         //score achievements
