@@ -220,7 +220,7 @@ window.onload = function () {
     //initial play button
     document.getElementById("play").addEventListener("click", function() {
         //starts game
-        gamePlay = true;
+       let gamePlay = true;
 
         //hide button after pressed
         this.style.display = "none";

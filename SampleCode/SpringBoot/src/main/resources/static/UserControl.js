@@ -135,6 +135,16 @@ const hsPopup = document.getElementById("hs-popup");
 const backHs = document.getElementById("back-hs");
 const closeHs = document.getElementById("close-hs");
 
+//escapehtml function
+function escapeHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 //load leaderboard
 async function loadLeaderboard() {
     const lbBody = document.getElementById("lb-body");
