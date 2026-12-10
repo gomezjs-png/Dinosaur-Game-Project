@@ -269,6 +269,8 @@ function update(){
 
         if (!scoreSaved) {
             scoreSaved = true;
+            // calling saveRun from userControl, sending the score to server
+            saveRun(score);
 
             // Prompt player for name
             let playerName = prompt("Game Over! Enter your name for the leaderboard:") || "Anonymous";
