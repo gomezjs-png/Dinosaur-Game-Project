@@ -105,6 +105,7 @@ signinForm.addEventListener("submit", async(e) =>{
     if (ok){
         signinForm.reset();
         showMessage(data.message);
+        loadAchievements();
         sessionStorage.setItem("dinoUser", data.username); //remembering the user information until tab is closed
         openBtn.textContent = "Hi "+ data.username;
         setTimeout(() => blackWrapper.classList.remove('open'), 1000);
@@ -234,10 +235,10 @@ async function saveRun(score){
     //setting a try block for network request errors
     try{
         //sending a request to endpoint
-        const res = await fetch (API_Base + "/api/runs",{
-            method : "POST",
-            headers : {"Content-Type": "application'/json" },
-            body: JSON.stringify({score : score})
+        const res = await fetch(API_Base + "/api/runs",{
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({score:score})
         });
         if(res.ok) loadAchievements();
     }catch(error) {
@@ -256,13 +257,10 @@ async function loadAchievements(){
         for(let i = 0; i<data.unlocks.length; i++){
             //Getting the current unlock where i is
             const u = data.unlocks[i];
-            //finding the matching unlock value inside of the table
-            const box = document.getElementById(u.code.replace("score_", ""));
-            if (box) box.classList.add("fulfilled");
-            //Checking for the highscores inside of the unlocks table that players need to unlock dino skins
-            if (u.code === "score_100") document.getElementById("brach").classList.remove("locked");
+            // code cloumn matches the character button's id ("brach", "veloci") in index. removing locked through button
+            const dinoButton = document.getElementById(u.code);
+            if (dinoButton) dinoButton.classList.remove("locked");
         }
-
     }catch (error) {
         console.log(error.message);
     }
