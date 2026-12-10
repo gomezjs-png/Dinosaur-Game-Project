@@ -276,16 +276,17 @@ const backButton = document.getElementById("back-button");
 const closeCharacter = document.getElementById("close-character");
 const stegButton = document.getElementById("steg");
 const brachButton = document.getElementById("brach");
+const velociButton = document.getElementById("veloci");
 
 /* open and close character page */
-characterButton.addEventListener("click", () => {characterPopup.classList.add("open-popup");});
-backButton.addEventListener("click", () => {characterPopup.classList.remove("open-popup");})
-closeCharacter.addEventListener("click", () => {characterPopup.classList.remove("open-popup"); settingsPopup.classList.remove("open-popup");});
+characterButton.addEventListener("click", () => {characterPopup.classList.add("open-chara-popup");});
+backButton.addEventListener("click", () => {characterPopup.classList.remove("open-chara-popup");})
+closeCharacter.addEventListener("click", () => {characterPopup.classList.remove("open-chara-popup"); settingsPopup.classList.remove("open-popup");});
 
 /* shows which dinosaur is selected */
-stegButton.addEventListener("click", () => {stegButton.classList.add("select-dino"); brachButton.classList.remove("select-dino")});
-brachButton.addEventListener("click", () => {brachButton.classList.add("select-dino"); stegButton.classList.remove("select-dino")})
-
+stegButton.addEventListener("click", () => {stegButton.classList.add("select-dino"); brachButton.classList.remove("select-dino"); velociButton.classList.remove("select-dino");});
+brachButton.addEventListener("click", () => {brachButton.classList.add("select-dino"); stegButton.classList.remove("select-dino"); velociButton.classList.remove("select-dino");});
+velociButton.addEventListener("click", () => {velociButton.classList.add("select-dino"); brachButton.classList.remove("select-dino"); stegButton.classList.remove("select-dino");});
 
 /* achievements */
 const achievementsButton = document.getElementById("achievements");

@@ -99,6 +99,15 @@ steg.addEventListener("click", () => {
     dinoY = 120;
     dinoChoice = 1;
 });
+// veloci option
+const veloci = document.getElementById("veloci");
+veloci.addEventListener("click", () => {
+    dinoWidth = 154;
+    dinoHeight = 150;
+    dinoX = 30;
+    dinoY = 90;
+    dinoChoice = 3;
+});
 
 //both game loop and gameOver use same coloring
 function getCanvasTextColor(){
@@ -156,7 +165,17 @@ window.onload = function () {
         dinoRun1.src = "PNGs/steg03_move01.png";
         dinoRun2.src = "PNGs/steg03_move02.png";
         dinoChoice = 1;
-    })
+    });
+    // veloci
+    veloci.addEventListener("click", () => {
+        dinoImg.src = "PNGs/veloci.png";
+        stagnantDino.src = "PNGs/veloci.png";
+        dinoDead.src = "PNGs/veloci_dead.png";
+        dinoDuckImg.src = "PNGs/veloci_duck.png";
+        dinoRun1.src = "PNGs/veloci_move01.png";
+        dinoRun2.src = "PNGs/veloci_move02.png";
+        dinoChoice = 3;
+    });
 
     // cacti PNGs
     cactus1Img = new Image();
@@ -220,7 +239,7 @@ window.onload = function () {
     //initial play button
     document.getElementById("play").addEventListener("click", function() {
         //starts game
-       let gamePlay = true;
+        gamePlay = true;
 
         //hide button after pressed
         this.style.display = "none";
@@ -316,20 +335,20 @@ function update(){
         context.fillText(score, boardWidth - 80, 30);
 
         //score achievements
-        //change score to highscore when database integrated?
         //500
-        if (score === 500) {
-            document.getElementById("500").classList.add("fulfilled");
+        if (score === 100) {
+            document.getElementById("100").classList.add("fulfilled");
             document.getElementById("brach").classList.remove("locked");
         }
         //1500
-        if (score === 1500) {
-            document.getElementById("1500").classList.add("fulfilled");
+        if (score === 500) {
+            document.getElementById("500").classList.add("fulfilled");
+            document.getElementById("veloci").classList.remove("locked");
         }
         //3000
-        if (score === 3000) {
-            document.getElementById("3000").classList.add("fulfilled");
-        }
+        if (score === 1000) {
+            document.getElementById("1000").classList.add("fulfilled");
+        };
 
         //dino gravity ONLY when not ducking
         if (!ducking) {
@@ -337,6 +356,8 @@ function update(){
             dino.y = Math.min(dino.y + velocityY, dinoY);
         } else {
             if (dinoChoice === 2) {
+                dino.y = 100;
+            } else if (dinoChoice === 3) {
                 dino.y = 100;
             } else {
                 dino.y = 130;
