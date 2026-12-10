@@ -89,6 +89,7 @@ signupForm.addEventListener("submit", async(e) =>{
         signupForm.reset();
         showLogIn();
         showMessage(data.message);
+        loadAchievements();
     }else{
         showMessage(data.error || "sign up failed.", true);
     }
@@ -111,10 +112,11 @@ signinForm.addEventListener("submit", async(e) =>{
         showMessage(data.error || "sign in failed.", true);
     }
 });
-//Keeping greeting if the page is refreshed
+//adding a greeting meessage to where login/signup used to be
 const savedUser = sessionStorage.getItem("dinoUser");
 if(savedUser){
     openBtn.textContent = "Hi " + savedUser;
+    loadAchievements();
 }
 
 /* ------------- */
@@ -225,6 +227,44 @@ async function submitScore(player, distance, time) {
     } catch (error) {
         //log any network failures or server crashes
         console.error('Error saving score:', error);
+    }
+}
+/*Saving a run that just finished. Will run a message in console if the user is not logged into an account*/
+async function saveRun(score){
+    //setting a try block for network request errors
+    try{
+        //sending a request to endpoint
+        const res = await fetch (API_Base + "/api/runs",{
+            method : "POST",
+            headers : {"Content-Type": "application'/json" },
+            body: JSON.stringify({score : score})
+        });
+        if(res.ok) loadAchievements();
+    }catch(error) {
+        console.log("run couldn't be saved", error);
+    }
+}
+
+
+/*Marking a players unlocked achievements*/
+async function loadAchievements(){
+    try{
+        const res = await fetch (API_Base + "/api/unlocks");
+        if (!res.ok) throw new Error("achievements not loaded, status " + res.status);
+        const data = await res.json();
+        //running through the amount of values inside of unlocks
+        for(let i = 0; i<data.unlocks.length; i++){
+            //Getting the current unlock where i is
+            const u = data.unlocks[i];
+            //finding the matching unlock value inside of the table
+            const box = document.getElementById(u.code.replace("score_", ""));
+            if (box) box.classList.add("fulfilled");
+            //Checking for the highscores inside of the unlocks table that players need to unlock dino skins
+            if (u.code === "score_100") document.getElementById("brach").classList.remove("locked");
+        }
+
+    }catch (error) {
+        console.log(error.message);
     }
 }
 
