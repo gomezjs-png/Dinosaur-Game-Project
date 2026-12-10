@@ -4,7 +4,7 @@ gameMechanics.js
 This JavaScript document will hold most of the game mechanics for our game i.e. keyboard input,
 obstacle mechanics, etc.
 */
-
+let gamePlay;
 let scoreSaved = false;
 
 // set board dimensions
@@ -99,6 +99,7 @@ steg.addEventListener("click", () => {
     dinoY = 120;
     dinoChoice = 1;
 });
+
 // veloci option
 const veloci = document.getElementById("veloci");
 veloci.addEventListener("click", () => {
@@ -109,11 +110,21 @@ veloci.addEventListener("click", () => {
     dinoChoice = 3;
 });
 
+
+
+
+
+
+
+
 //both game loop and gameOver use same coloring
 function getCanvasTextColor(){
     return document.body.classList.contains("night-mode") ? "white" : "black";
 }
 
+//time variables
+let startTime = null;
+let elapsedSeconds = 0;
 
 // load everything once opened
 window.onload = function () {
@@ -230,6 +241,8 @@ window.onload = function () {
         runFrame = 0;
         isRunning = true;
         cactusHasPassed = false;
+        startTime = Date.now();
+        elapsedSeconds = 0;
 
         //hide button
         this.style.display = "none";
@@ -239,8 +252,9 @@ window.onload = function () {
     //initial play button
     document.getElementById("play").addEventListener("click", function() {
         //starts game
-        gamePlay = true;
-
+       gamePlay = true;
+       startTime = Date.now();
+       elapsedSeconds = 0;
         //hide button after pressed
         this.style.display = "none";
     });
@@ -258,7 +272,8 @@ function update(){
 
             // Prompt player for name
             let playerName = prompt("Game Over! Enter your name for the leaderboard:") || "Anonymous";
-            let finalTime = score;
+            const finalSeconds = startTime !== null ? Math.floor((Date.now() - startTime) / 1000) : 0;
+            let finalTime = formatTime(finalSeconds);
 
             // Call the submitScore function defined in UserControl.js
             if (typeof submitScore === 'function') {
@@ -330,9 +345,18 @@ function update(){
         if (frameCount % 5 === 0) {
             score++;
         }
+        //board colors
         context.font = "20px Courier";
         context.fillStyle = getCanvasTextColor();
         context.fillText(score, boardWidth - 80, 30);
+
+        //start time
+        if(startTime === null){
+            startTime = Date.now();
+        }
+
+        elapsedSeconds = Math.floor(Date.now() - startTime / 1000);
+
 
         //score achievements
         //500
@@ -417,6 +441,14 @@ function update(){
         }
 
     }
+}
+
+
+//function to format time as Minute:seconds
+function formatTime(totalSeconds) {
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
 }
 
 //function draws regular dino when arrow down is released

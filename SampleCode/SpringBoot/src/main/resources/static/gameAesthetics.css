@@ -443,29 +443,40 @@ being unlocked */
     transform: translate(-50%, -50%);
     width: 550px;
     height: 350px;
+    padding: 15px 20px;
     background: white;
     outline: 1px solid black;
     font-family: "Courier New", monospace;
     border-radius: 5px;
     visibility: hidden;
     z-index: 10;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
-/*change visibility to seen when background is clicked*/
+/*change visibility to seen when .open-popup is toggle on*/
 .open-hs-popup {
     visibility: visible;
 }
 
+/*popup title*/
+.hs-popup h1 {
+    margin: 25px 0 12px 0;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
 
 .lb-container {
-    max-width: 650px;
-    margin: 40px auto 60px auto;
-    background: white;
-    border: 1px solid black;
-    border-radius: 5px;
-    padding: 20px;
-    font-family: "Courier New", monospace;
-    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid #888;
+    border-radius: 4px;
 }
 
 .lb-container h2 {
@@ -536,10 +547,9 @@ the button in the middle of the canvas */
     height: auto;
 }
 
-
 /* NIGHT MODE */
 
-/*darken maind page, and switch text to white*/
+/*darken main page, and switch text to white*/
 body.night-mode {
     background-color: #181818;
     color: #f5f5f5;
@@ -582,4 +592,39 @@ body.night-mode .back-button,
 body.night-mode .popup .close,
 body.night-mode .popup .btn2 {
     color: #f5f5f5;
+}
+
+/* Night mode for the highscores popup and table */
+body.night-mode .hs-popup {
+    background-color: #222;
+    color: #f5f5f5;
+    outline-color: #888;
+}
+
+body.night-mode .hs-popup h1,
+body.night-mode .hs-popup .back,
+body.night-mode .hs-popup .close {
+    color: #f5f5f5;
+}
+
+body.night-mode .lb-container {
+    background-color: #222;
+    border-color: #666;
+}
+
+body.night-mode .lb-container table {
+    background-color: #222;
+    color: #f5f5f5;
+}
+
+body.night-mode .lb-container thead th {
+    background-color: #2b2b2b;
+    color: #f5f5f5;
+    border-bottom-color: #888;
+}
+
+body.night-mode .lb-container tbody td {
+    background-color: transparent;
+    color: #f5f5f5;
+    border-bottom-color: #444;
 }

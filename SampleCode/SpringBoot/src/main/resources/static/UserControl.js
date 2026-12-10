@@ -135,7 +135,7 @@ const hsPopup = document.getElementById("hs-popup");
 const backHs = document.getElementById("back-hs");
 const closeHs = document.getElementById("close-hs");
 
-//escapehtml function
+//escape html function
 function escapeHtml(str) {
     return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -173,10 +173,10 @@ async function loadLeaderboard() {
         scores.forEach((score, index) => {
             const row = document.createElement('tr'); //create a new table row for each score
             row.innerHTML = `
-                <td>${index + 1}</td> //displays rank based on index position
-                <td>${escapeHtml(score.player)}</td>  //displays username
-                <td>${score.distance}</td>       //displays distance score
-                <td>${escapeHtml(score.time || "00:00")}</td>          //displays recorded time or defaults to 00:00
+                <td>${index + 1}</td>
+                <td>${escapeHtml(score.player)}</td>
+                <td>${Number(score.distance)}</td>
+                <td>${escapeHtml(score.time || "00:00")}</td>
             `;
             lbBody.appendChild(row); //adds row into leaderboard
         });
@@ -186,6 +186,7 @@ async function loadLeaderboard() {
         lbBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Failed to load scores</td></tr>`;
     }
 }
+
 
 //function to inject score
 async function submitScore(player, distance, time) {
