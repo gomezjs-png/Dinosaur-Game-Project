@@ -5,19 +5,24 @@ actor "User" as user
 
 rectangle "Dinosaur Game" {
   usecase "Guest" as guest
-  usecase "Login" as login
+  usecase "Login/Signup" as login
   usecase "Achievements" as achievements
-  usecase "Change Character" as chara
-  usecase "Analytics" as analytics
   usecase "Settings" as settings
+  usecase "Play Game" as play
+  usecase "Highscores" as highscores
+  usecase "Characters" as characters
+  usecase "Background" as back
 }
 
 user -- guest
 guest ..> login : Make Account
-login ..> achievements
-achievements ..> chara : Unlock Characters
-login ..> analytics : Highscores
-guest ..> settings
+guest ..> play
+login ..> play
 login ..> settings
+settings ..> achievements : Unlock Characters
+settings ..> highscores : Leaderboard
+settings ..> characters : Change Character
+settings ..> back: Music and Dark Mode
+play ..> settings
 
 @enduml
